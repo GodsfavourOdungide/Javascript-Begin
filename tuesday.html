@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="tuesday.css" />
+  </head>
+  <body>
+    <!--    DOM SELECTORS   Document Object Model DOM-->
+
+    <!-- getElementById example -->
+    <!-- <style>
+      #container {
+        width: 500px;
+        height: 400px;
+        position: relative;
+        background-color: rgba(255, 255, 0, 0.637);
+      }
+
+      #animate {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        background-color: cyan;
+      }
+    </style>
+
+    <p><button onclick="myMove()">Click me</button></p>
+
+    <div id="container">
+      <div id="animate"></div>
+    </div>
+
+    <script>
+      function myMove() {
+        let id = null;
+        const animate = document.getElementById("animate");
+        let position = 0;
+        clearInterval(id);
+        id = setInterval(frame, 5);
+
+        function frame() {
+          if (position == 350) {
+            clearInterval(id);
+          } else {
+            position++;
+            animate.style.top = position + "px";
+            animate.style.left = position + "px";
+          }
+        }
+      }
+    </script> -->
+
+    <!-- getElementsByClassName example -->
+
+    <!-- <h2>get element by class name</h2>
+
+    <div class="box">Box 1</div>
+    <div class="box">Box 2</div>
+    <div class="box">Box 3</div>
+
+    <button id="colorBtn">Change all boxes</button>
+
+    <script>
+        document.getElementById("colorBtn")
+        .addEventListener("click", function() {
+            const boxes = document.getElementsByClassName("box");
+            for (let i = 0; i < boxes.length; i++) {
+                boxes[i].style.backgroundColor = "lightcoral";
+                boxes[i].style.color = "white";
+            }
+        });
+    </script> -->
+
+    <!-- getElementByTagName example -->
+
+    <!-- <h2 style="font-family: Verdana, Geneva, Tahoma, sans-serif;">Get element by tagname</h2>
+
+    <p>paragraph 1</p>
+    <p>paragraph 2</p>
+    <p>paragraph 3</p>
+
+    <button id="styleBtn">style all paragraphs</button>
+
+    <script>
+      document
+        .getElementById("styleBtn")
+        .addEventListener("click", function () {
+          const paragraphs = document.getElementsByTagName("p");
+          for (let para of paragraphs) {
+            para.classList.add("highlight");
+          }
+          paragraphs[0].style.color = "red";
+          paragraphs[1].style.color = "seagreen";
+            paragraphs[2].style.color = "blue";
+        });
+    </script> -->
+
+    <!-- Query Selectors -->
+    <!-- Query selector  uses "#idname  or .classname" 
+     
+    document.querySelector is for id   
+    document.querySelectorAll is for class-->
+
+    <!-- 
+    <h3>products</h3>
+
+    <div id="card">Rice</div>
+    <div id="card">Beans</div>
+    <div id="card">Palm oil</div>
+    <div id="card">Yam</div>
+
+    <button id="highlightBtn">Highlight</button>
+
+    <script>
+      const button = document.querySelector("#highlightBtn");
+      const card = document.querySelector("#card");
+
+      button.addEventListener( "click", function () {
+        card.style.backgroundColor = "yellow";
+        card.style.fontWeight = "bold";
+        card.style.color = "red";
+      });
+    </script> -->
+
+    <!-- Dom is used for manipulating elements-->
+
+    <!-- Query selector selects only the first element  -->
+
+    <!-- <h2>Query Selector</h2>
+
+    <h3>Products</h3>
+
+    <div id="card">Rice</div>
+
+    <div id="card">Beans</div>
+
+    <div id="card">Palm oil</div>
+    <div id="card">Yam</div>
+
+    <button id="highlightBtn">Highlight</button>
+
+    note "." means add in javascript 
+
+
+    <script>
+      const button = document.querySelector("#highlightBtn");
+      const card = document.querySelector("#card");
+
+      button.addEventListener("click", function () {
+        card.style.backgroundColor = "yellow";
+        card.style.fontweight = "bold";
+        card.style.color = "red";
+      });
+    </script> -->
+
+    <!-- Use class for select -->
+    <!-- <h2>Query Selectoe All</h2>
+    <div class="card">Javascript</div>
+
+    <div class="card">React</div>
+    <div class="card">Laravel</div>
+    <div class="card">Python</div>
+
+    <button id="activateBtn">Activate Courses</button>
+    <script>
+      const cards = document.querySelectorAll(".card");
+      const button = document.querySelector("#activateBtn");
+
+      button.addEventListener("click", function () {
+        for (let card of cards) {
+          card.classList.add("active");
+        }
+      });
+    </script> -->
+
+    <!-- DOM CONTINUATYON -->
+
+    <!-- Methods -->
+
+    <!-- 1. The create method -->
+
+    <!-- The create method creates a new HTML element specified by tagname -->
+
+    <!-- synthax -->
+    <!-- doucent.createElement(tagName) -->
+
+    <!-- 2. appemdChild() method -->
+    <!-- The appendchild() method adds a new child node to an element as the last child note -->
+
+    <!-- Syntax: -->
+    <!-- parentNode.appendChild(ChildNode) -->
+
+    <!-- 3.Remove() Method -->
+    <!-- The remove() method removes the specified element from DOM-->
+    <!-- syntax: element.remove() -->
+
+    <!-- <h2>Methods</h2>
+    <button id="addItem">Add Message</button>
+
+    <button id="removeItem">Remove Message</button>
+
+    <div id="box"></div>
+
+    <script>
+      const addBtn = document.querySelector("#addItem");
+      const removeBtn = document.getElementById("removeItem");
+      const box = document.getElementById("box");
+
+      let message;
+      addBtn.addEventListener("click", function () {
+        message = document.createElement("p");
+        message.textContent = "Hello, Welcome To JS";
+        box.appendChild(message);
+      });
+
+      removeBtn.addEventListener("click", () => {
+        if (box.lastElementChild) {
+          box.lastElementChild.remove();
+        }
+      });
+    </script> -->
+
+    <h1>DOM Manipulation Demo</h1>
+    <div class="container">
+      <h2 id="title">DOM Manipulation</h2>
+      <button id="loadBtn">Load Profile</button>
+      <button id="themeBtn">Toggle Dark Mode</button>
+
+      <div id="loader" class="loader hidden"></div>
+      <div id="card" class="card hidden">
+        <img id="profileImg" alt="" />
+        <h3 id="name"></h3>
+        <p id="role"></p>
+      </div>
+
+      <script>
+        const loadBtn = document.getElementById("loadBtn");
+        const themeBtn = document.getElementById("themeBtn");
+        const loader = document.getElementById("loader");
+        const card = document.getElementById("card");
+        const textName = document.getElementById("name");
+        const roleText = document.getElementById("role");
+        const title = document.getElementById("title");
+        const profileImg = document.getElementById("profileImg");
+
+        let darkMode = false;
+
+        loadBtn.addEventListener("click", function () {
+          title.textContent = "Loading profile...";
+          title.style.color = "orange";
+
+          loader.classList.remove("hidden");
+          card.classList.add("hidden");
+
+          setTimeout(function () {
+            loader.classList.add("hidden");
+
+            textName.textContent = "James";
+            roleText.textContent = "Web developer";
+
+            profileImg.src = "https://i.pravatar.cc/120";
+            profileImg.alt = "Mr. James";
+
+            card.style.backgroundColor = "#d1ffe3";
+            card.style.border = "2px solid green";
+
+            card.classList.remove("hidden");
+
+            title.textContent = "Profile loaded successfully!";
+            title.style.color = "green";
+          }, 2000);
+        });
+
+        //theme toggle
+        themeBtn.addEventListener("click", function () {
+          if (darkMode === false) {
+            document.body.classList.add("dark");
+            themeBtn.textContent = "Switch to light mode";
+            darkMode = true;
+          } else {
+            document.body.classList.remove("dark");
+            themeBtn.textContent = "Toggle dark mode";
+            darkMode = false;
+          }
+        });
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Stopwatch</title>
+    <style>
+      body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin-top: 100px;
+      }
+
+      #display {
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Stopwatch</h1>
+
+    <div id="display">00.00</div>
+
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="pause">Pause</button>
+    <button id="reset">Reset</button>
+
+    <script>
+      let elapsedTime = 0;
+      let interval = null;
+      let isRunning = false;
+
+      const display = document.getElementById("display");
+
+      function updateDisplay() {
+        let seconds = Math.floor(elapsedTime / 1000);
+        let milliseconds = Math.floor((elapsedTime % 1000) / 10);
+
+        display.textContent = `${seconds.toString().padStart(2, "0")}.${milliseconds
+          .toString()
+          .padStart(2, "0")}`;
+      }
+
+      // Start
+      document.getElementById("start").addEventListener("click", () => {
+        if (isRunning) return;
+
+        isRunning = true;
+
+        interval = setInterval(() => {
+          elapsedTime += 10;
+          updateDisplay();
+        }, 10);
+      });
+
+      // Stop
+      document.getElementById("stop").addEventListener("click", () => {
+        if (!isRunning) return;
+
+        clearInterval(interval);
+        isRunning = false;
+      });
+
+      // Pause
+      document.getElementById("pause").addEventListener("click", () => {
+        if (!isRunning) return;
+
+        clearInterval(interval);
+        isRunning = false;
+      });
+
+      // Reset
+      document.getElementById("reset").addEventListener("click", () => {
+        clearInterval(interval);
+        isRunning = false;
+        elapsedTime = 0;
+        updateDisplay();
+      });
+
+      updateDisplay();
+    </script>
+  </body>
+</html>

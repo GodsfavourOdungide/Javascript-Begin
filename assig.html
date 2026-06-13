@@ -1,0 +1,234 @@
+Here is the HTML document with the two assignments implemented without changing your initial content.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<style>
+  button {
+    width: 150px;
+    background-color: red;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+  }
+  h4 {
+    background-color: blue;
+    width: 200px;
+    padding: 20px;
+    color: white;
+    border-radius: 20px;
+  }
+
+  .container {
+    background-color: blue;
+    border-radius: 20px;
+    padding: 10px;
+    width: 100%;
+  }
+
+  #JSBtn {
+    background-color: blue;
+    width: 100%;
+  }
+  #JSBtn:hover {
+    background-color: rgba(255, 255, 255, 0.185);
+  }
+
+  #tag {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+    text-align: center;
+  }
+  h1 {
+    text-align: center;
+  }
+
+  /* Style for assignment 1 - the hover div */
+  #assignmentDiv {
+    width: 300px;
+    height: 150px;
+    background-color: purple;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 15px;
+    margin: 20px 0;
+    transition: all 0.2s ease;
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  /* Style for the following dot */
+  .following-dot {
+    position: fixed;
+    width: 15px;
+    height: 15px;
+    background-color: red;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.05s linear;
+    box-shadow: 0 0 5px rgba(255,0,0,0.5);
+  }
+</style>
+
+<body>
+  <h1>HTML EVENT</h1>
+
+  <!-- example one -->
+  <button onclick="document.getElementById('demo').innerHTML = Date()">
+    This Time is?
+  </button>
+
+  <p id="demo"></p>
+
+  <!-- example 2 -->
+
+  <button onclick="this.innerHTML = Date()">The time is?</button>
+
+  <!-- example 3 -->
+
+  <!-- <h4 id="highlight">click the button</h4>
+<button onclick="displayDate()">
+    the time is?
+</button>c
+
+<p id="demo1"></p> -->
+
+  <!-- example 4 -->
+  <button id="myBtn">Time is?</button>
+  <p id="demo2"></p>
+
+  <h1>CLASSWORK - DESTINY</h1>
+
+  <div class="container">
+    <button id="JSBtn">Language</button>
+
+    <h2 id="tag">hi</h2>
+  </div>
+
+
+
+  <!-- TUESDAY CLASS -->
+
+  <!-- MOUSE EVENTS -->
+  <h2>The mouseover and mouseoutdic Events</h2>
+  <div
+    id="box"
+    style="width: 200px; height: 100px; padding: 16px; border: 1px solid #000"
+  >
+    \ Move Mouse over this box
+  </div>
+
+  <script>
+    const nyetoro = document.getElementById("box");
+
+    nyetoro.addEventListener("mousemove", function () {
+      nyetoro.innerHTML = "Mouse is over me!";
+    });
+
+    nyetoro.addEventListener("mouseout", function () {
+      nyetoro.innerHTML = "Mouse is out!";
+    });
+  </script>
+
+  <h2>Double-click Events</h2>
+  <button id="myBtn">Double click me!</button>
+  <p id="message"></p>
+
+  <script>
+    const myButton = document.getElementById("myBtn");
+    const message = document.getElementById("message");
+
+    //add event listener
+
+    myButton.addEventListener("dblclick", function () {
+      message.textContent = "button was double clicked";
+    });
+
+    button.style.backgroundColor = "green";
+    setTimeout(() => {
+      button.style.backgroundColor = "";
+    }, 2000); //meaning every 2 seconds
+  </script>
+  <!-- Mouse move over here -->
+
+  <h2>Mouse Move</h2>
+
+  <div id="tracker" style="height: 200px; border: 2px solid black">
+    Move mouse over here
+  </div>
+
+  <p id="coordinates"></p>
+
+  <script>
+    const tracker = document.getElementById("tracker");
+    const coords = document.getElementById("coordinates");
+
+    tracker.addEventListener("mousemove", function (e) {
+      coord.textContent = `X: ${e.clientX}, Y: ${e.clientY}`;
+    });
+  </script>
+
+  <!-- ========== ASSIGNMENT 1 ========== -->
+  <h2>Assignment 1: Hover over the div to change its style</h2>
+  <div id="assignmentDiv">
+    Move mouse over me!<br>
+    (Changes width, height & background)
+  </div>
+
+  <!-- ========== ASSIGNMENT 2 ========== -->
+  <!-- The following dot will appear automatically -->
+
+  <script>
+    // ==================== ASSIGNMENT 1 ====================
+    // When div is hovered (mousemove), change its width, height, and background color
+    const assignmentDiv = document.getElementById("assignmentDiv");
+    
+    assignmentDiv.addEventListener("mousemove", function() {
+     
+      this.style.width = "400px";
+      this.style.height = "200px";
+      this.style.backgroundColor = "orange";
+      this.style.borderRadius = "30px";
+      this.style.fontSize = "18px";
+      this.style.fontWeight = "bold";
+    });
+    
+    assignmentDiv.addEventListener("mouseout", function() {
+  
+      this.style.width = "300px";
+      this.style.height = "150px";
+      this.style.backgroundColor = "purple";
+      this.style.borderRadius = "15px";
+      this.style.fontSize = "16px";
+      this.style.fontWeight = "normal";
+    });
+
+    // ==================== ASSIGNMENT 2 ====================
+    // Create a dot that follows the mouse anywhere on the screen
+    const dot = document.createElement("div");
+    dot.classList.add("following-dot");
+    document.body.appendChild(dot);
+    
+    // Make the dot follow mouse movement on the entire window
+    document.addEventListener("mousemove", function(event) {
+      dot.style.left = event.clientX + "px";
+      dot.style.top = event.clientY + "px";
+    });
+  </script>
+
+  <script src="event.js"></script>
+</body>
+</html>
+```

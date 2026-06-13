@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      button:hover {
+        background-color: #0d5ed7;
+        transform: translateY(-2px);
+      }
+
+      button {
+        text-align: center;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        background-color: #0deefd;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 5px;
+        transition: all 0.3s ease;
+      }
+
+      body {
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Mouse enter / mouse leave(hover in and hover out) -->
+    <h2>Mouse enter / mouse leave events</h2>
+
+    <div
+      id="hoverBox"
+      style="width: 200px; height: 100px; border: 2px solid gray"
+    >
+      Hover on me !
+    </div>
+    <p id="hoverStatus">outside the box</p>
+
+    <script>
+      const hoverBox = document.getElementById("hoverBox");
+      const hoverStatus = document.getElementById("hoverStatus");
+
+      hoverBox.addEventListener("mouseenter", function () {
+        hoverStatus.textContent = "inside the box";
+        hoverBox.style.backgroundColor = "skyblue";
+      });
+
+      hoverBox.addEventListener("mouseleave", function () {
+        hoverStatus.textContent = "outside the box";
+        hoverBox.style.backgroundColor = "";
+      });
+    </script>
+
+    <!-- context menu -->
+
+    <h2>Context Menu Event</h2>
+
+    <div id="rightClickArea" style="padding: 20px; border: 2px solid orangered">
+      Right-click here
+    </div>
+
+    <script>
+      const rightClickArea = document.getElementById("rightClickArea");
+
+      rightClickArea.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        alert("Custom right click menu would open here");
+      });
+    </script>
+
+    <!-- KEYBOARD EVENTS -->
+    <h2>Keydown Events</h2>
+    <input type="text" id="k" placeholder="press a key here" />
+    <p id="demo"></p>
+
+    <script>
+      const keys = document.getElementById("k");
+
+      keys.addEventListener("keydown", function (event) {
+        document.getElementById("demo").innerHTML = "You pressed: " + event.key;
+      });
+    </script>
+
+    <!-- TIMING EVENTS -->
+
+    <!-- clock -->
+
+    <h2>the setInterval method</h2>
+
+    <p id="clock" style="font-size: 40px; font-weight: 900; color: brown"></p>
+
+    <script>
+      setInterval(showTime, 1000);
+
+      function showTime() {
+        const d = new Date();
+        document.getElementById("clock").innerHTML =
+          d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+      }
+    </script>
+
+    <h2>Set timeout() method</h2>
+
+    <button id="btn">Start</button>
+
+    <p id="demo">Wait</p>
+
+    <script>
+      const btn = document.getElementById("btn");
+
+      btn.addEventListener("click", function () {
+        setTimeout(showMsg, 3000);
+      });
+
+      function showMsg() {
+        document.getElementById("demo").innerHTML = "i waited 3 seconds";
+      }
+    </script>
+
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+
+    <p id="counter">0</p>
+
+    <script>
+      let myInterval;
+      let count = 0;
+
+      const btnStart = document.getElementById("start");
+      const btnStop = document.getElementById("stop");
+
+      //add event listener to start button
+      btnStart.addEventListener("click", function () {
+        myInterval = setInterval(counter, 1000);
+      });
+
+      //add event listener to stop button
+      btnStop.addEventListener("click", function () {
+        clearInterval(myInterval);
+      });
+
+      //define the counter function
+      function counter() {
+        count++;
+        document.getElementById("counter").innerHTML = count;
+      }
+    </script>
+  </body>
+</html>

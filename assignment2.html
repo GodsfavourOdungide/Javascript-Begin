@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Event Handling</title>
+    <style>
+      #box {
+        width: 250px;
+        height: 150px;
+        background-color: lightblue;
+        text-align: center;
+        line-height: 150px;
+        margin: 50px auto;
+        cursor: pointer;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box">Interact With Me</div>
+
+    <script>
+      const box = document.getElementById("box");
+
+      // Double Click
+      box.addEventListener("dblclick", () => {
+        alert("Box was double-clicked!");
+      });
+
+      // Mouse Over
+      box.addEventListener("mouseover", () => {
+        box.style.backgroundColor = "orange";
+        box.textContent = "Mouse Over";
+      });
+
+      // Mouse Out
+      box.addEventListener("mouseout", () => {
+        box.style.backgroundColor = "lightblue";
+        box.textContent = "Mouse Left";
+      });
+    </script>
+  </body>
+</html>
